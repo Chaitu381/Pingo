@@ -1,0 +1,35 @@
+Arcot Smart Bollard final UI patch verification
+Date: 2026-08-13
+
+SOURCE CHECKS COMPLETED
+- 48 TypeScript/TSX files parsed with TypeScript 5.8.3 parser: 0 syntax diagnostics.
+- Static AST import scan: 0 unused imported bindings.
+- Direct fetch() calls outside src/services/apiClient.ts: 0.
+- No active dedicated /bollards/<id>/subscription/ endpoint is configured.
+- Physical bulb endpoints remain centralized:
+  POST /api/device/bulb/on/
+  POST /api/device/bulb/off/
+  POST /api/device/bulb/rgb/
+  POST /api/device/bulb/brightness/
+  GET  /api/device/bulb/status/
+- Mobile user and desktop user are separate render branches (<768px vs >=768px).
+- Mobile navigation is exactly Light / Gemini / Overview.
+- Runtime Bollard UI contains no hard-coded frontend BLD/RPI/location sample dataset; Bollards come from Django.
+- One backend device is presented as Bollard 1. Multiple backend devices are selectable as Bollard 1, Bollard 2, etc., while preserving each real BLD ID for API calls.
+- Light OFF path sends the physical command independently from Bollard persistence and confirms physical status. Common uppercase ON/OFF device status strings are normalized.
+- Colour-only UI requests are decoupled from light state so a delayed colour update cannot accidentally re-enable a light that was just switched OFF.
+
+ENVIRONMENT LIMITATIONS
+This sandbox cannot resolve registry.npmjs.org and cannot reach the user's 192.168.x.x Django/Raspberry Pi LAN. Dependencies therefore cannot be freshly installed here, and live hardware/browser behavior cannot be claimed as executed.
+
+RUN ON TARGET MACHINE
+npm ci
+npm run typecheck
+npm run test
+npm run build
+npm run dev
+
+LIGHT OFF NETWORK EXPECTATION
+POST /api/device/bulb/off/
+GET  /api/device/bulb/status/
+If the first confirmed state still reports ON, the frontend retries the idempotent OFF command once and reads status again.

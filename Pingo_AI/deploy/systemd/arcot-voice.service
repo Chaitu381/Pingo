@@ -1,0 +1,16 @@
+[Unit]
+Description=Arcot voice assistant
+After=arcot-django.service pipewire.service pipewire-pulse.service network-online.target
+Requires=arcot-django.service
+
+[Service]
+Type=simple
+WorkingDirectory="%h/spotify_ollama_pi"
+EnvironmentFile="%h/spotify_ollama_pi/.env"
+ExecStartPre=/bin/sleep 3
+ExecStart="%h/spotify_ollama_pi/.venv/bin/python" voice_assistant.py
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

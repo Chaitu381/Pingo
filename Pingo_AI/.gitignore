@@ -1,0 +1,12 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.sqlite3
+*.wav
+*.mp3
+*.log
+staticfiles/
+
+cookies.txt

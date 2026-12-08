@@ -1,0 +1,15 @@
+[Unit]
+Description=Arcot local music API
+After=network-online.target pipewire.service pipewire-pulse.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory="%h/spotify_ollama_pi"
+EnvironmentFile="%h/spotify_ollama_pi/.env"
+ExecStart="%h/spotify_ollama_pi/.venv/bin/gunicorn" backend.wsgi:application --bind 127.0.0.1:8000 --workers 1 --threads 4 --timeout 120 --access-logfile - --error-logfile -
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target
